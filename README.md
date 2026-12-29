@@ -106,6 +106,10 @@ After creating a new language resource please create a new pull request.
 ## Pull Request
 
 * Use Development branch as target
+* If you add or change a `uses:` line in `.github/workflows`, update the lockfile with it, because a job
+  fails when its action is missing there. Install the GitHub CLI extension once with
+  `gh extension install github/gh-actions-lock`, run `gh actions-lock` in the repository root and commit
+  `.github/workflows/actions.lock` together with your change.
 
 ## FAQ / HELP / Informations / Examples
 

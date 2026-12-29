@@ -18,14 +18,14 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
       with:
         fetch-depth: 2 # PR merge commit plus its parents, for the format check
         persist-credentials: false
     - name: Check resx key parity
       run: pwsh -NoProfile -File tools/Test-ResxKeyParity.ps1
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v4.3.1
       with:
         dotnet-version: 10.0.x
     - name: Check whitespace formatting of changed C# files

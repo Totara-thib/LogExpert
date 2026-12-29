@@ -23,13 +23,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0  # Required for GitVersion to compute version from tags
           persist-credentials: false
 
       - name: Install .NET Core
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v4.3.1
         with:
           dotnet-version: 10.0.x
 
@@ -43,14 +43,14 @@ jobs:
       # installer all ship the signed files.
       - name: Upload unsigned binaries
         id: upload-unsigned-app
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: unsigned-app
           path: bin/Release
           retention-days: 1
 
       - name: Sign binaries
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -88,14 +88,14 @@ jobs:
 
       - name: Upload unsigned installer
         id: upload-unsigned-setup
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: bin/LogExpert-Setup-*.exe
           archive: false
           retention-days: 1
 
       - name: Sign installer
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@v3.3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
@@ -115,7 +115,7 @@ jobs:
           Get-AuthenticodeSignature bin/LogExpert-Setup-*.exe | Format-Table Path, Status, @{ n = 'Signer'; e = { $_.SignerCertificate.Subject } } -AutoSize
 
       - name: Upload signed packages
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: signed-packages-${{ inputs.signing-policy }}
           path: |

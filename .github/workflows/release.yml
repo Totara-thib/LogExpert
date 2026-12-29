@@ -17,13 +17,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           fetch-depth: 0  # Required for GitVersion to compute version from tags
           persist-credentials: false  # keep the write token away from the build and the tools it installs
 
       - name: Install .NET Core
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v4.3.1
         with:
           dotnet-version: 10.0.x
 
@@ -55,7 +55,7 @@ jobs:
       # Minted here, right before use, so its ~1h lifetime is not consumed by the build.
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v1.12.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -122,7 +122,7 @@ jobs:
           exit 0
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           files: |
             bin/LogExpert-Setup-*.exe
@@ -146,7 +146,7 @@ jobs:
       - name: Log in to nuget.org
         id: nuget
         if: steps.release-tag.outcome == 'success'
-        uses: NuGet/login@v1
+        uses: NuGet/login@v1.2.0
         with:
           user: Hirogen
 

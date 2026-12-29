@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: write  # for the GitHub release, the chore PR uses the App token
   id-token: write  # nuget.org Trusted Publishing
 
 jobs:
@@ -21,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Required for GitVersion to compute version from tags
+          persist-credentials: false  # keep the write token away from the build and the tools it installs
 
       - name: Install .NET Core
         uses: actions/setup-dotnet@v4
@@ -95,6 +95,8 @@ jobs:
           $what = 'usedComponents.json'
 
           git commit -m "chore: update $what for ${{ github.ref_name }} [skip ci]"
+          # The checkout stores no token, so let git push with the App token in GH_TOKEN
+          gh auth setup-git
           # Force-push so re-running the release for the same tag updates the existing branch
           git push --force origin $branch
 

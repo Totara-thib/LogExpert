@@ -9,6 +9,9 @@ on:
   pull_request:
     branches: [ "Development" ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
@@ -18,6 +21,7 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 2 # PR merge commit plus its parents, for the format check
+        persist-credentials: false
     - name: Check resx key parity
       run: pwsh -NoProfile -File tools/Test-ResxKeyParity.ps1
     - name: Setup .NET
